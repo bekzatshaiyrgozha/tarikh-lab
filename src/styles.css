@@ -398,3 +398,9 @@ body { background: var(--paper); }
   .pair { grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; padding: 12px; } .pair-faces .portrait.face { width: 34px; height: 34px; }
   .pair-names { gap: 0 6px; } .pair-names b { font-size: 15px; } .pair-years { grid-column: 2; display: flex; align-items: baseline; gap: 6px; justify-items: start; } .pair-years strong { font-size: 20px; }
 }
+/* "About" lives behind a small question-mark button */
+.help-link { display: inline-flex; align-items: center; gap: 10px; color: var(--night); text-decoration: none; font-weight: 600; }
+.help-q { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(13, 22, 34, 0.18); background: #fff; font-family: var(--serif); font-size: 17px; font-weight: 700; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.help-link:hover .help-q, .help-link.active .help-q { background: var(--night); border-color: var(--night); color: var(--gold-2); }
+.help-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 1180px) { .help-link { min-height: 48px; padding: 0 12px; } .help-text { position: static; width: auto; height: auto; clip: auto; overflow: visible; } }
