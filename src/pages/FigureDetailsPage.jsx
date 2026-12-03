@@ -7,7 +7,7 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../components/Toast";
 import { age, centuryLabel, lifespan, yearLabel, yearsLabel } from "../lib/lifespan";
 import Portrait from "../components/Portrait";
-import { ErrorState, Spinner } from "../components/ui";
+import { ErrorState, Saved, Spinner } from "../components/ui";
 
 function AddToProject({ figure }) {
   const { user } = useAuth(), toast = useToast(), nav = useNavigate();
@@ -23,13 +23,14 @@ function AddForm({ figure, toast, nav }) {
 }
 
 export default function FigureDetailsPage() {
-  const { figureId } = useParams(), { data: f, loading, error, reload } = useFigure(figureId), wiki = useWiki(f), con = useContemporaries(figureId), fav = useFavorites();
+  const { figureId } = useParams(), { data: f, loading, error, reload, saved } = useFigure(figureId), wiki = useWiki(f), con = useContemporaries(figureId), fav = useFavorites();
   if (error) return error.status === 404 ? <div className="state"><strong>Мұндай тұлға жоқ</strong><p>«{figureId}» нөмірлі жазба табылмады.</p><Link className="btn" to="/figures">Тізімге оралу</Link></div> : <ErrorState error={error} onRetry={reload} />;
   if (loading || !f) return <Spinner />;
   const s = lifespan(f);
   return (
     <article className="details">
       <Link to=".." relative="path" className="back">← Барлық тұлғалар</Link>
+      <Saved at={saved} />
       <div className="details-head card">
         <Portrait figure={f} size="lg" />
         <div className="details-main">

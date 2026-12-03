@@ -6,7 +6,7 @@ import { useFavorites } from "../hooks/useFavorites";
 import { PAGE_SIZES, SORTS } from "../api/figuresApi";
 import { centuryLabel } from "../lib/lifespan";
 import FigureCard from "../components/FigureCard";
-import { Empty, ErrorState, PageHead, Pagination, Spinner } from "../components/ui";
+import { Empty, ErrorState, PageHead, Pagination, Saved, Spinner } from "../components/ui";
 
 const KEYS = ["q", "era", "category", "century", "aliveIn", "dates", "minLifespan", "sort", "order", "page", "limit"];
 const DEFAULTS = { q: "", era: "", category: "", century: "", aliveIn: "", dates: "", minLifespan: "", sort: "birthYear", order: "asc", page: "1", limit: "12" };
@@ -17,7 +17,7 @@ export default function FiguresPage() {
   const [sp, setSp] = useSearchParams();
   const params = useMemo(() => Object.fromEntries(KEYS.map((k) => [k, sp.get(k) ?? DEFAULTS[k]])), [sp]); // the URL is the single source of truth
   const [text, setText] = useState(params.q), q = useDebounce(text, 400);
-  const { data, loading, error, reload } = useFigures(params), meta = useMeta(), fav = useFavorites();
+  const { data, loading, error, reload, saved } = useFigures(params), meta = useMeta(), fav = useFavorites();
 
   const update = useCallback((patch, { keepPage = false } = {}) => setSp((cur) => {
     const n = new URLSearchParams(cur); Object.entries(patch).forEach(([k, v]) => (v === "" || v === DEFAULTS[k] ? n.delete(k) : n.set(k, String(v)))); if (!keepPage) n.delete("page"); return n;
@@ -47,6 +47,7 @@ export default function FiguresPage() {
           {active > 0 && <button type="button" className="btn ghost" onClick={() => { setText(""); setSp({}); }}>Сүзгіні тазалау ({active})</button>}
         </div>
       </section>
+      <Saved at={saved} />
       <div aria-live="polite" className="results-meta">{data && !error && `Табылды: ${data.total}`}{loading && data && " · жаңартылып жатыр…"}</div>
       {error ? <ErrorState error={error} onRetry={reload} /> : !data ? <Spinner /> : data.total === 0 ? <Empty title="Ештеңе табылмады" action={<button type="button" className="btn" onClick={() => { setText(""); setSp({}); }}>Сүзгіні тазалау</button>}>Іздеу сөзін немесе сүзгілерді өзгертіп көріңіз.</Empty> : (
         <>

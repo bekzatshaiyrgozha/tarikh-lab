@@ -35,7 +35,7 @@ const LIMITS = {
 };
 
 const API_ORIGINS = ["https://kk.wikipedia.org", "https://www.wikidata.org"]; // Firebase requests are not touched: Firestore has its own offline cache
-const STATIC_ORIGINS = ["https://upload.wikimedia.org", "https://commons.wikimedia.org"];
+const STATIC_ORIGINS = ["https://upload.wikimedia.org", "https://commons.wikimedia.org", "https://thumb.wikimedia.org"];
 const NETWORK_TIMEOUT_MS = 4000;
 const OFFLINE_URL = "/offline.html";
 const SHELL_URL = "/index.html";
@@ -154,7 +154,7 @@ async function handleNavigation(event, url) {
     }
     return response;
   } catch {
-    // same page with other query params (e.g. /discover?q=...) is still the same SPA screen
+    // same page with other query params (e.g. /figures?era=...) is still the same SPA screen
     const visited = (await pages.match(key)) || (await pages.match(key, { ignoreSearch: true }));
     if (visited) return visited;
 

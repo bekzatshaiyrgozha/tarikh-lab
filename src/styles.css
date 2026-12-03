@@ -122,3 +122,4 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 }
 @media (max-width: 380px) { .filter-grid, .steps, .stats, .stats.four, .stats.three, .row2 { grid-template-columns: 1fr; } .brand span:last-child { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+.saved { padding: 10px 14px; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 12px; background: var(--gold-light); color: #7a4f00; font-size: 14px; }

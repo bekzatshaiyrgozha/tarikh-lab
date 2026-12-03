@@ -4,12 +4,12 @@ import { useAuth } from "../context/AuthContext";
 import { useOnline } from "../hooks/useOnline";
 import { useToast } from "../components/Toast";
 import { Spinner } from "../components/ui";
-import { usePwa } from "../pwa/register";
+import { reportPage, usePwa } from "../pwa/register";
 
 const LINKS = [["/figures", "Тұлғалар"], ["/projects", "Жобаларым", true], ["/dashboard", "Dashboard", true], ["/about", "Жоба туралы"]];
 export default function AppLayout() {
   const { user, logout } = useAuth(), online = useOnline(), toast = useToast(), nav = useNavigate(), loc = useLocation(), [open, setOpen] = useState(false), pwa = usePwa();
-  useEffect(() => setOpen(false), [loc.pathname]);
+  useEffect(() => { setOpen(false); reportPage(location.href); }, [loc.pathname, loc.search]);
   const out = async () => { await logout(); toast("Шықтыңыз. Келесі жолы деректеріңіз осында болады."); nav("/"); };
   return (
     <div className="app">

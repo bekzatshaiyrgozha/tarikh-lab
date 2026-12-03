@@ -21,4 +21,6 @@ const api = {
   update() { if (!waiting) return location.reload(); reloading = true; waiting.postMessage({ type: "SKIP_WAITING" }); }, // the new version takes over, the old caches are deleted
   async install() { if (!prompt) return; prompt.prompt(); await prompt.userChoice.catch(() => null); prompt = null; set({ canInstall: false }); },
 };
+/** Tell the service worker which page was opened inside the app, so a reload works offline later. */
+export function reportPage(url) { navigator.serviceWorker?.controller?.postMessage({ type: "PAGE_VISITED", url }); }
 export const usePwa = () => ({ ...useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => state), ...api });

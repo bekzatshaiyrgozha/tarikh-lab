@@ -1,10 +1,12 @@
 import { useEffect, useId, useRef } from "react";
 import { Link } from "react-router";
+import { dateTime } from "../lib/format";
 
 export const Spinner = ({ label = "Жүктеліп жатыр…" }) => <div className="state" role="status"><span className="spinner" aria-hidden="true" />{label}</div>;
 export function ErrorState({ error, onRetry, title = "Жүктеу сәтсіз аяқталды" }) {
   return <div className="state state-error" role="alert"><strong>{title}</strong><p>{error?.message || String(error || "")}</p>{onRetry && <button type="button" className="btn" onClick={onRetry}>Қайталау</button>}</div>;
 }
+export const Saved = ({ at }) => (at ? <p className="saved" role="status">💾 Интернет жоқ: {dateTime(at)} кезінде сақталған деректер көрсетіліп тұр.</p> : null);
 export const Empty = ({ title, children, action }) => <div className="state"><strong>{title}</strong>{children && <p>{children}</p>}{action}</div>;
 export const PageHead = ({ title, sub, children }) => <header className="page-head"><div><h1>{title}</h1>{sub && <p>{sub}</p>}</div>{children && <div className="page-actions">{children}</div>}</header>;
 export function Field({ label, error, hint, children }) {
