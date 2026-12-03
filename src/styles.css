@@ -353,3 +353,6 @@ body { background: var(--paper); }
 .filter-body { align-items: end; } .filter-body label { align-content: end; }
 .facts dd { overflow-wrap: anywhere; } .cites li { overflow-wrap: anywhere; }
 .timeline .tl-bar { background: linear-gradient(90deg, #5b8ccc, #2d5a90); }
+
+.credit { text-align: center; margin-top: 4px; }
+.main { padding-bottom: 56px; }

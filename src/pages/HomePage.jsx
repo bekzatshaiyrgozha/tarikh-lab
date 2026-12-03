@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import { useMeta, useTimeline } from "../hooks/useFigures";
-import { eraColor } from "../lib/eras";
 import { overlap, yearLabel } from "../lib/lifespan";
 import TimeRiver from "../components/TimeRiver";
 import { Face, FaceStrip, useFiguresByIds } from "../components/Faces";
@@ -53,12 +52,6 @@ export default function HomePage() {
         <div className="section-head"><div><p className="kicker">{t("Танымал тұлғалар")}</p><h2>{t("Кімнен бастаймыз?")}</h2></div><Link to="/figures" className="btn">{t("Барлығы →")}</Link></div>
         <FaceStrip ids={FAMOUS} title={t("Танымал тұлғалар")} />
       </section>
-
-      <section className="how">
-        {[["⌕", "Тұлғаны тап", "Іздеу, 6 сүзгі және сұрыптау. Бәрі сілтемеде сақталады: досыңа жіберсең, дәл сол тізім ашылады.", "#3b6ea8"], ["⧉", "Жобаға қос", "Эссе, баяндама немесе сабақ жоспары. Бір жобада 15 тұлғаға дейін.", "#c08a2b"], ["⧗", "Нәтижені көр", "Уақыт сызығы, «кездесуі мүмкін» жұптар, дайын дереккөздер тізімі.", "#c0465a"]].map(([i, ti, d, c], n) => <div className="how-card" key={ti} style={{ "--c": c }}><span className="how-i" aria-hidden="true">{i}</span><span className="how-n">0{n + 1}</span><strong>{t(ti)}</strong><p>{t(d)}</p></div>)}
-      </section>
-
-      {meta.data && <section className="block"><div className="section-head"><div><p className="kicker">{t("Дәуірлер")}</p><h2>{t("Алты дәуір, бір тарих")}</h2></div></div><div className="eras-grid">{meta.data.byEra.map((e) => <Link key={e.key} to={`/figures?era=${encodeURIComponent(e.key)}`} className="era-tile" style={{ "--c": eraColor(e.key) }}><span className="era-n">{e.count}</span><span className="era-name">{t(e.key)}</span><span className="era-go">{t("тұлға →")}</span></Link>)}</div></section>}
     </>
   );
 }

@@ -7,6 +7,7 @@ export default function AboutPage() {
     <>
       <PageHead kicker="React end-term" title={t("Жоба туралы")} sub={t("Тарих зертханасы — қазақ тарихын зерттеуге арналған құрал.")} />
       <div className="about-grid">{blocks.map(([h, p, c]) => <section className="card about-block" key={h} style={{ "--c": c }}><h2>{t(h)}</h2><p>{t(p)}</p></section>)}</div>
+      <p className="muted small credit">{t("Суреттер мен қысқа мәтіндер: Уикипедия, Wikimedia Commons (CC BY-SA)")}</p>
     </>
   );
 }
