@@ -11,7 +11,7 @@ import ProjectForm from "../components/ProjectForm";
 import { FaceStack } from "../components/Faces";
 import { Empty, ErrorState, Modal, PageHead, Spinner } from "../components/ui";
 
-const TYPE_COLOR = { essay: "#3b6ea8", presentation: "#c08a2b", lesson: "#7a5aa6", research: "#c0465a" };
+const TYPE_COLOR = { essay: "#24505f", presentation: "#2a6b55", lesson: "#94192e", research: "#b39459" }; // deep colours, like SapaLine section cards
 export default function ProjectsPage() {
   const dispatch = useDispatch(), toast = useToast(), { t } = useI18n(), { items, status, error, saving, reload } = useProjects();
   const [sp, setSp] = useSearchParams(), [editing, setEditing] = useState(null), [removing, setRemoving] = useState(null);
@@ -26,13 +26,17 @@ export default function ProjectsPage() {
       <div className="seg" role="group" aria-label={t("Күйі бойынша")}>{[["", "Барлығы"], ...Object.entries(PROJECT_STATUS)].map(([k, l]) => <button type="button" key={k} aria-pressed={statusF === k} onClick={() => setSp(k ? { status: k } : {})}>{t(l)} <b>{k ? items.filter((p) => p.status === k).length : items.length}</b></button>)}</div>
       {status === "failed" ? <ErrorState error={error} onRetry={reload} /> : status !== "succeeded" ? <Spinner /> : !list.length ? <Empty title={items.length ? t("Бұл күйде жоба жоқ") : t("Әзірге жоба жоқ")} action={<button type="button" className="btn gold" onClick={() => setSp({ new: "1" })}>{t("Алғашқы жобаны құру")}</button>}>{t("Жоба ашып, оған тұлғаларды қосыңыз: зертхана олардың кездесу мүмкіндігін есептейді.")}</Empty> : (
         <ul className="projects">{list.map((p) => (
-          <li key={p.id} className="card project" style={{ "--c": TYPE_COLOR[p.type] }}>
-            <div className="project-top"><span className="type-chip">{t(PROJECT_TYPES[p.type])}</span><span className={`status s-${p.status}`}>{t(PROJECT_STATUS[p.status])}</span></div>
-            <h2><Link to={`/projects/${p.id}`}>{p.title}</Link></h2>
-            {p.question && <p className="muted clamp q">«{p.question}»</p>}
-            <div className="project-faces"><FaceStack ids={p.figureIds || []} /></div>
-            <div className="project-meta"><span><b>{(p.figureIds || []).length}</b> {t("тұлға")}</span><span><b>{p.analysis ? p.analysis.pairs.length : 0}</b> {t("кездесу мүмкіндігі")}</span>{p.dueDate && <span>📅 {p.dueDate}</span>}</div>
-            <div className="actions"><Link className="btn small primary" to={`/projects/${p.id}`}>{t("Ашу")}</Link><button type="button" className="btn small" onClick={() => setEditing({ mode: "edit", project: p })}>{t("Өзгерту")}</button><button type="button" className="btn small danger" onClick={() => setRemoving(p)}>{t("Өшіру")}</button></div>
+          <li key={p.id} className="project" style={{ "--c": TYPE_COLOR[p.type] }}>
+            <Link to={`/projects/${p.id}`} className="project-art">
+              <span className="project-top"><span className="type-chip">{t(PROJECT_TYPES[p.type])}</span><span className={`status s-${p.status}`}>{t(PROJECT_STATUS[p.status])}</span></span>
+              <span className="project-faces"><FaceStack ids={p.figureIds || []} /></span>
+              <h2>{p.title}</h2>
+              {p.question && <span className="q clamp">«{p.question}»</span>}
+            </Link>
+            <div className="project-foot">
+              <div className="project-stats"><div><small>{t("Тұлғалар")}</small><b>{(p.figureIds || []).length}</b></div><div><small>{t("Кездесулер")}</small><b>{p.analysis ? p.analysis.pairs.length : 0}</b></div>{p.dueDate && <div><small>{t("мерзімі")}</small><b className="due">{p.dueDate}</b></div>}</div>
+              <div className="actions"><Link className="btn small primary" to={`/projects/${p.id}`}>{t("Ашу")}</Link><button type="button" className="btn small" onClick={() => setEditing({ mode: "edit", project: p })}>{t("Өзгерту")}</button><button type="button" className="btn small danger" onClick={() => setRemoving(p)}>{t("Өшіру")}</button></div>
+            </div>
           </li>))}
         </ul>
       )}
