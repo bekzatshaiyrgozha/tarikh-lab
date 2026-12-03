@@ -11,7 +11,7 @@ export function lifespan(f) {
   return null;
 }
 
-export const yearLabel = (y) => (y == null ? "?" : y < 0 ? `б.з.д. ${-y}` : String(y));
+export const yearLabel = (y) => (y == null ? "?" : y < 0 ? `б.з.д. ${-y}` : String(y)); // the UI swaps "б.з.д." for "до н. э." / "BC"
 export const century = (y) => (y == null ? null : y > 0 ? Math.ceil(y / 100) : -Math.ceil(-y / 100));
 export const centuryLabel = (c) => (c == null ? "—" : c > 0 ? `${toRoman(c)} ғ.` : `б.з.д. ${toRoman(-c)} ғ.`);
 export const age = (f) => (f.birthYear != null && f.deathYear != null ? f.deathYear - f.birthYear : null);
@@ -45,15 +45,21 @@ export function analyze(figures) {
   return { count: figures.length, pairs, apart, from, to, span: from == null ? 0 : to - from, centuries, approx: spans.some((s) => s.approx) };
 }
 
-/** Why a figure may not be added to a project. Returns a message or null. */
+/** Why a figure may not be added to a project. Returns { key, vars } (a translatable message) or null. */
 export const MAX_FIGURES = 15;
 export function canAdd(project, figure) {
-  if (!project || !figure) return "Жоба немесе тұлға табылмады.";
-  if ((project.figureIds || []).includes(figure.id)) return `«${figure.name}» бұл жобада бар.`;
-  if ((project.figureIds || []).length >= MAX_FIGURES) return `Бір жобада ${MAX_FIGURES} тұлғадан аспайды.`;
-  if (!lifespan(figure)) return "Бұл тұлғаның өмір жылдары белгісіз, уақыт сызығына қосу мүмкін емес.";
+  if (!project || !figure) return { key: "Жоба немесе тұлға табылмады." };
+  if ((project.figureIds || []).includes(figure.id)) return { key: "«{name}» бұл жобада бар.", vars: { name: figure.name } };
+  if ((project.figureIds || []).length >= MAX_FIGURES) return { key: "Бір жобада {n} тұлғадан аспайды.", vars: { n: MAX_FIGURES } };
+  if (!lifespan(figure)) return { key: "Бұл тұлғаның өмір жылдары белгісіз, уақыт сызығына қосу мүмкін емес." };
   return null;
 }
 
 /** A short citation in the style of a student bibliography. */
-export const citation = (f, url, i) => `${i + 1}. ${f.name} // Уикипедия — еркін энциклопедия. URL: ${url} (қаралған күні: ${new Date().toLocaleDateString("ru-RU")}).`;
+const CITE = {
+  kk: (n, url, d) => `${n} // Уикипедия — еркін энциклопедия. URL: ${url} (қаралған күні: ${d}).`,
+  ru: (n, url, d) => `${n} // Википедия — свободная энциклопедия (на казахском языке). URL: ${url} (дата обращения: ${d}).`,
+  en: (n, url, d) => `${n}. In: Wikipedia, the free encyclopedia (Kazakh edition). URL: ${url} (accessed ${d}).`,
+};
+/** One bibliography line; the link stays readable (Cyrillic, not %D0%B0…). */
+export const citation = (f, i, lang = "kk", shownName = f.name) => `${i + 1}. ${(CITE[lang] || CITE.kk)(shownName, `https://kk.wikipedia.org/wiki/${f.name.replaceAll(" ", "_")}`, new Date().toLocaleDateString("ru-RU"))}`;

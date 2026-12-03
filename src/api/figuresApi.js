@@ -3,6 +3,7 @@
 // Search, filters, sorting and pagination run HERE, never on an already fetched page in the UI.
 import { CATEGORIES, ERAS, initialFigures } from "../data/figures";
 import { century, lifespan, overlap } from "../lib/lifespan";
+import { loose } from "../lib/latin";
 
 export const API_CONFIG = { minDelay: 250, maxDelay: 750, errorChance: 0.02 };
 export const SORTS = ["name", "birthYear", "deathYear", "lifespan"];
@@ -45,7 +46,7 @@ export function getFigures(params = {}) {
   return request(() => {
     const p = { q: "", era: "", category: "", century: "", aliveIn: "", dates: "", minLifespan: "", sort: "birthYear", order: "asc", page: 1, limit: 12, ...params };
     let list = DB;
-    if (p.q.trim()) { const q = norm(p.q.trim()); list = list.filter((f) => norm(f.name).includes(q) || norm(f.description).includes(q)); }
+    if (p.q.trim()) { const q = norm(p.q.trim()); const lq = loose(q); list = list.filter((f) => norm(f.name).includes(q) || norm(f.description).includes(q) || (lq.length > 1 && loose(f.name).includes(lq))); }
     if (p.era) list = list.filter((f) => f.era === p.era);
     if (p.category) list = list.filter((f) => f.category === p.category);
     if (p.century !== "" && p.century != null) { const c = Number(p.century); list = list.filter((f) => { const s = lifespan(f); return s && century(s.from) <= c && c <= century(s.to); }); }

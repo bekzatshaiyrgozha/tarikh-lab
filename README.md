@@ -14,9 +14,11 @@ React end-term project. **Live:** https://tarikh-lab-three.vercel.app
 - **Contemporaries engine** (custom business operation): adding a figure to a project validates it (no duplicates, max 15, years must be known), recomputes all pairs and saves the analysis with the project. The result is shown as a timeline, "could have met" pairs (click to highlight), "never met" pairs with the gap, centuries covered and a ready citation list.
 - **Authentication** with Firebase: signup (name, email check, password 8+ chars with a number and a special character, confirmation), login, logout, persistent session, protected routes, user shown in the header.
 - **Personal data**: favorites (guests keep them in the browser; after login they move into the account), activity log, profile page. Firestore rules forbid reading anyone else's data.
-- **Dashboard**: 5 calculated statistics and 4 breakdowns; clicking a bar opens the matching filtered list.
+- **Dashboard**: 5 calculated statistics, an era donut chart and 3 breakdowns; clicking a slice or a bar opens the matching filtered list.
 - **PWA**: installable, hand-written service worker, precached app shell, versioned caches, update prompt, offline page, online/offline indicator, Firestore offline cache.
-- Responsive from 320 px, keyboard accessible, Kazakh interface.
+- **Three languages**: Kazakh (default), Russian, English. Switcher in the header, the choice is remembered. Dates are converted too ("б.з.д. 530" → "530 до н. э." / "530 BC"), names are romanized in English (Abai Kunanbaiuly), and search accepts Latin or Russian spelling ("Shokan", "Шокан" find "Шоқан").
+- **Design**: dark "steppe night" hero with the river of time (all 140 lives on one axis), real portraits from Wikipedia, era colour system, Kazakh ornament.
+- Responsive from 320 px, keyboard accessible.
 
 ## Setup
 
@@ -99,12 +101,13 @@ birth year must match). List cards ask for all thumbnails of a page in one reque
 src/
   api/          figuresApi (fake server), wikiApi (Wikipedia)
   services/     firebase, authService, projectsService, personalService, storage (the only localStorage access)
-  lib/          lifespan.js: pure business rules (lifespan, overlap, analyze, canAdd, citation)
+  lib/          lifespan.js: pure business rules (lifespan, overlap, analyze, canAdd, citation); latin.js: romanization
+  i18n/         I18nProvider + useI18n() (t, name, lang), dict.json: ru/en for every Kazakh text
   store/        Redux Toolkit: projectsSlice (CRUD + business thunks + memoized stats), favoritesSlice
-  context/      AuthContext (session, signup, login, logout)
+  context/      AuthContext (session, signup, login, logout), ToastProvider
   hooks/        useDebounce, useAsync (data fetching with cache and stale-response guard), useFigures,
                 useResearchLab (business logic), useFavorites, useOnline
-  components/   UI pieces: cards, forms, modal, pagination, timeline, stats, toasts, RequireAuth
+  components/   UI pieces: cards, faces, donut chart, river of time, forms, modal, pagination, timeline, stats, RequireAuth
   pages/        one file per page
   layouts/      AppLayout (header, banners, Suspense)
   pwa/, sw/     service worker registration and source
@@ -118,4 +121,4 @@ Routes: `/` · `/about` · `/login` · `/signup` · `/figures` · `/figures/:fig
 The 140 figures (name, years, era, category, short description) come from my midterm project. Years of ancient and
 medieval figures are approximate; when one year is unknown the app assumes a 60-year life and marks results as
 "шамамен" (approximate). Photos and summaries: Wikipedia / Wikimedia Commons (CC BY-SA, authors on Commons).
-Font: Golos Text (SIL OFL). Design tokens follow the Sapaline style.
+Fonts: Lora and Golos Text (both SIL OFL). Design tokens follow the Sapaline style.

@@ -6,7 +6,7 @@ export const loadFavorites = createAsyncThunk("favorites/load", () => api.listFa
 // so reading the state here would already see the change.
 export const toggleFavorite = createAsyncThunk("favorites/toggle", async ({ figure, has }) => {
   if (has) return { removed: await api.removeFavorite(figure.id) };
-  const added = await api.addFavorite(figure); api.logActivity(`Таңдаулыға қосылды: ${figure.name}`, `/figures/${figure.id}`); return { added };
+  const added = await api.addFavorite(figure); api.logActivity("Таңдаулыға қосылды: {name}", { name: figure.name }, `/figures/${figure.id}`); return { added };
 });
 const flip = (s, { figure, has }) => { s.items = has ? s.items.filter((x) => x.id !== figure.id) : [{ id: figure.id, name: figure.name, era: figure.era, category: figure.category, addedAt: Date.now() }, ...s.items.filter((x) => x.id !== figure.id)]; };
 const slice = createSlice({

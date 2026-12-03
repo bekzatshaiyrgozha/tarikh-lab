@@ -13,5 +13,7 @@ export async function removeFavorite(id) { const u = user(); if (!u) { storage.s
 /** After login the guest's favorites move into the account. */
 export async function moveGuestFavorites() { const list = storage.get(GUEST_KEY, []); if (!user() || !list.length) return 0; for (const f of list) await addFavorite(f); storage.remove(GUEST_KEY); return list.length; }
 
-export async function logActivity(text, link = "") { const u = user(); if (!u) return; try { await addDoc(collection(db, "users", u.uid, "activity"), { text, link, at: serverTimestamp() }); } catch { /* the log must never break the action */ } }
+const fill = (key, vars) => key.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+/** key is a Kazakh text with {placeholders}; the profile page translates it with the values. */
+export async function logActivity(key, vars = {}, link = "") { const u = user(); if (!u) return; try { await addDoc(collection(db, "users", u.uid, "activity"), { key, vars, text: fill(key, vars), link, at: serverTimestamp() }); } catch { /* the log must never break the action */ } }
 export async function listActivity(n = 12) { const u = user(); if (!u) return []; return (await getDocs(query(collection(db, "users", u.uid, "activity"), orderBy("at", "desc"), limit(n)))).docs.map((d) => ({ id: d.id, ...d.data(), at: d.data().at?.toMillis?.() ?? Date.now() })); }

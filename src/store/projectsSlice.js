@@ -6,15 +6,15 @@ import { logActivity } from "../services/personalService";
 
 export const fetchProjects = createAsyncThunk("projects/fetch", () => api.listProjects(), { condition: (force, { getState }) => force === true || getState().projects.status === "idle" || getState().projects.status === "failed" });
 export const fetchProject = createAsyncThunk("projects/fetchOne", (id) => api.getProject(id));
-export const createProject = createAsyncThunk("projects/create", async (p) => { const r = await api.createProject(p); logActivity(`Жаңа жоба: «${r.title}»`, `/projects/${r.id}`); return r; });
-export const updateProject = createAsyncThunk("projects/update", async ({ id, data }) => { const r = await api.updateProject(id, data); logActivity(`Жоба өзгертілді: «${r.title}»`, `/projects/${id}`); return r; });
-export const deleteProject = createAsyncThunk("projects/delete", async ({ id, title }) => { await api.deleteProject(id); logActivity(`Жоба өшірілді: «${title}»`); return id; });
+export const createProject = createAsyncThunk("projects/create", async (p) => { const r = await api.createProject(p); logActivity("Жаңа жоба: «{title}»", { title: r.title }, `/projects/${r.id}`); return r; });
+export const updateProject = createAsyncThunk("projects/update", async ({ id, data }) => { const r = await api.updateProject(id, data); logActivity("Жоба өзгертілді: «{title}»", { title: r.title }, `/projects/${id}`); return r; });
+export const deleteProject = createAsyncThunk("projects/delete", async ({ id, title }) => { await api.deleteProject(id); logActivity("Жоба өшірілді: «{title}»", { title }); return id; });
 
 // The custom business operation: put a figure into a project and recompute who could have met whom.
 export const addFigureToProject = createAsyncThunk("projects/addFigure", async ({ project, figure }, { rejectWithValue }) => {
   const problem = canAdd(project, figure); if (problem) return rejectWithValue(problem);
   const ids = [...(project.figureIds || []), figure.id], figures = await getFiguresByIds(ids), analysis = analyze(figures);
-  const r = await api.saveLab(project.id, ids, analysis); logActivity(`«${figure.name}» → «${project.title}»: ${analysis.pairs.length} кездесу мүмкіндігі`, `/projects/${project.id}`); return r;
+  const r = await api.saveLab(project.id, ids, analysis); logActivity("«{name}» → «{title}»: {n} кездесу мүмкіндігі", { name: figure.name, title: project.title, n: analysis.pairs.length }, `/projects/${project.id}`); return r;
 });
 export const removeFigureFromProject = createAsyncThunk("projects/removeFigure", async ({ project, figureId }) => {
   const ids = (project.figureIds || []).filter((x) => x !== figureId), analysis = ids.length ? analyze(await getFiguresByIds(ids)) : null;
