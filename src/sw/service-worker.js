@@ -198,7 +198,7 @@ async function networkFirst(event, request) {
   const cache = await caches.open(CACHE.api);
 
   const networkPromise = fetch(request).then(async (response) => {
-    if (response.ok && isCacheableResponse(response)) {
+    if (response.ok && isCacheableResponse(response, true)) {
       await putWithTimestamp(cache, request, response.clone());
       trimCache(CACHE.api, LIMITS.api.maxEntries);
     }
@@ -252,10 +252,12 @@ function isPrivateRequest(request, url) {
   return /\/(auth|login|logout|token|session|account|me)(\/|$|\?)/i.test(url.pathname);
 }
 
-function isCacheableResponse(response) {
+function isCacheableResponse(response, publicApi = false) {
   if (response.type === "opaque") return false; // unknown status, huge quota cost
   const cacheControl = response.headers.get("Cache-Control") || "";
-  if (/no-store|private/i.test(cacheControl)) return false;
+  // Wikipedia marks its public API answers "private" (meaning: not for shared proxies). They hold no user data,
+  // so for that API only "no-store" is respected. Everything else must not be private.
+  if (/no-store/i.test(cacheControl) || (!publicApi && /private/i.test(cacheControl))) return false;
   if (response.headers.has("Set-Cookie")) return false;
   return true;
 }
