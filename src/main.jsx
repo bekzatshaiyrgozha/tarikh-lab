@@ -2,7 +2,6 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import "@fontsource-variable/golos-text";
-import "@fontsource-variable/lora";
 import "./styles.css";
 import { store } from "./store";
 import { AuthProvider } from "./context/AuthContext";

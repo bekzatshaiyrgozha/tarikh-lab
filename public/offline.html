@@ -9,6 +9,8 @@
     <title>You are offline · Tarikh Lab</title>
     <!-- Everything is inline: this page must work with no network at all. -->
     <style>
+      @font-face { font-family: "JUZ40"; src: url("/fonts/JUZ40-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      @font-face { font-family: "JUZ40"; src: url("/fonts/JUZ40-Bold.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
       :root {
         --bg: hsl(220 20% 97%);
         --card: #ffffff;
@@ -30,7 +32,7 @@
         padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
         background: var(--bg);
         color: var(--text);
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-family: "JUZ40", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         font-size: 16px;
         line-height: 1.5;
       }

@@ -121,4 +121,4 @@ Routes: `/` · `/about` · `/login` · `/signup` · `/figures` · `/figures/:fig
 The 140 figures (name, years, era, category, short description) come from my midterm project. Years of ancient and
 medieval figures are approximate; when one year is unknown the app assumes a 60-year life and marks results as
 "шамамен" (approximate). Photos and summaries: Wikipedia / Wikimedia Commons (CC BY-SA, authors on Commons).
-Fonts: Lora and Golos Text (both SIL OFL). Design tokens follow the Sapaline style.
+Fonts: JUZ40 (main typeface, files in public/fonts) with Golos Text (SIL OFL) as a fallback. Design tokens follow the Sapaline style.

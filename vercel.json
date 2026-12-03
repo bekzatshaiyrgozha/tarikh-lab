@@ -1,7 +1,7 @@
 {
   "rewrites": [
     { "source": "/offline", "destination": "/offline.html" },
-    { "source": "/((?!assets/|icons/|sw\\.js|manifest\\.json|version\\.json|offline\\.html).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|icons/|fonts/|sw\\.js|manifest\\.json|version\\.json|offline\\.html).*)", "destination": "/index.html" }
   ],
   "headers": [
     { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }] },
