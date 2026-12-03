@@ -28,6 +28,9 @@ npm run dev
 
 Production build and local check of the PWA: `npm run build && npm run preview`.
 
+Testing without touching the real Firebase project (needs Java): `npx firebase-tools emulators:start --only auth,firestore`,
+then build with `VITE_EMULATORS=1 npm run build` and serve `dist`. The emulator also loads `firestore.rules`.
+
 ### Environment variables
 
 | Name | Where to find it |

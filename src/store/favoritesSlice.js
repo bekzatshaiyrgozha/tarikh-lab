@@ -2,11 +2,13 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import * as api from "../services/personalService";
 
 export const loadFavorites = createAsyncThunk("favorites/load", () => api.listFavorites());
-export const toggleFavorite = createAsyncThunk("favorites/toggle", async (figure, { getState }) => {
-  const has = getState().favorites.items.some((f) => f.id === figure.id);
+// `has` is decided BEFORE dispatch: the optimistic "pending" reducer below runs before this function,
+// so reading the state here would already see the change.
+export const toggleFavorite = createAsyncThunk("favorites/toggle", async ({ figure, has }) => {
   if (has) return { removed: await api.removeFavorite(figure.id) };
   const added = await api.addFavorite(figure); api.logActivity(`Таңдаулыға қосылды: ${figure.name}`, `/figures/${figure.id}`); return { added };
 });
+const flip = (s, { figure, has }) => { s.items = has ? s.items.filter((x) => x.id !== figure.id) : [{ id: figure.id, name: figure.name, era: figure.era, category: figure.category, addedAt: Date.now() }, ...s.items.filter((x) => x.id !== figure.id)]; };
 const slice = createSlice({
   name: "favorites",
   initialState: { items: [], status: "idle", error: null },
@@ -15,8 +17,8 @@ const slice = createSlice({
     .addCase(loadFavorites.pending, (s) => { s.status = "loading"; })
     .addCase(loadFavorites.fulfilled, (s, a) => { s.status = "succeeded"; s.items = a.payload; })
     .addCase(loadFavorites.rejected, (s, a) => { s.status = "failed"; s.error = a.error.message; })
-    .addCase(toggleFavorite.pending, (s, a) => { const f = a.meta.arg, i = s.items.findIndex((x) => x.id === f.id); if (i >= 0) s.items.splice(i, 1); else s.items.unshift({ id: f.id, name: f.name, era: f.era, category: f.category, addedAt: Date.now() }); }) // optimistic
-    .addCase(toggleFavorite.rejected, (s, a) => { const f = a.meta.arg, i = s.items.findIndex((x) => x.id === f.id); if (i >= 0) s.items.splice(i, 1); else s.items.unshift({ id: f.id, name: f.name, era: f.era, category: f.category, addedAt: Date.now() }); s.error = a.error.message; }),
+    .addCase(toggleFavorite.pending, (s, a) => flip(s, a.meta.arg)) // optimistic: the star changes at once
+    .addCase(toggleFavorite.rejected, (s, a) => { flip(s, { ...a.meta.arg, has: !a.meta.arg.has }); s.error = a.error.message; }), // undo on failure
 });
 export default slice.reducer;
 export const selectFavorites = (s) => s.favorites.items;
