@@ -4,7 +4,7 @@
 collect them into your own research projects, and the app computes whose lifetimes overlapped, draws a timeline,
 lists the pairs that could have met and the ones separated by centuries, and builds a citation list.
 
-React end-term project.
+React end-term project. **Live:** https://tarikh-lab-three.vercel.app
 
 ## Features
 
@@ -41,6 +41,9 @@ then build with `VITE_EMULATORS=1 npm run build` and serve `dist`. The emulator 
 | `VITE_FIREBASE_STORAGE_BUCKET` | same |
 | `VITE_FIREBASE_MESSAGING_SENDER_ID` | same |
 | `VITE_FIREBASE_APP_ID` | same |
+
+The values for the deployed site are in [`.env.production`](.env.production): a Firebase web config is public by design
+(it is visible in every browser), the data is protected by the Firestore rules. Hosting variables with the same names override it.
 
 In Firebase enable **Authentication → Email/Password** and create a **Firestore** database, then publish the rules
 from [`firestore.rules`](firestore.rules). On Vercel add the same six variables in Project → Settings → Environment Variables.
