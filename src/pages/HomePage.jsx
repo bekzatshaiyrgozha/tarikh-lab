@@ -5,6 +5,10 @@ import { overlap, yearLabel } from "../lib/lifespan";
 import TimeRiver from "../components/TimeRiver";
 import { Face, FaceStrip, useFiguresByIds } from "../components/Faces";
 import { Spinner } from "../components/ui";
+import { lazy, Suspense } from "react";
+
+// three.js is big: the 3D spiral is a separate file, downloaded only when this page shows it
+const TimeSpiral3D = lazy(() => import("../components/TimeSpiral3D"));
 import { useI18n } from "../i18n/I18n";
 
 const ABAI = 55, SHOKAN = 53, FAMOUS = [8, 19, 27, 26, 47, 68, 53, 55, 76, 77, 78, 94, 122];
@@ -43,8 +47,8 @@ export default function HomePage() {
           <MeetCard />
         </div>
         <div className="hero-river">
-          <div className="hero-river-head"><span className="kicker light">{t("Уақыт өзені")}</span><span>{t("Әр сызық — бір өмір. Тінтуірді апарыңыз, басыңыз.")}</span></div>
-          {line.data ? <TimeRiver items={line.data} highlight={[ABAI, SHOKAN]} dark /> : line.error ? <p>{t("Уақыт өзені жүктелмеді.")}</p> : <Spinner />}
+          <div className="hero-river-head"><span className="kicker light">{t("Уақыт спиралі · 3D")}</span><span>{t("Шаңырақ астындағы 2 500 жыл: әр сызық — бір өмір.")}</span></div>
+          {line.data ? <Suspense fallback={<div className="s3-loading"><Spinner /></div>}><TimeSpiral3D items={line.data} highlight={[ABAI, SHOKAN]} fallback={<TimeRiver items={line.data} highlight={[ABAI, SHOKAN]} dark />} /></Suspense> : line.error ? <p>{t("Уақыт өзені жүктелмеді.")}</p> : <Spinner />}
         </div>
       </section>
 

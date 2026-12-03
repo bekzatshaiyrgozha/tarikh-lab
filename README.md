@@ -17,7 +17,8 @@ React end-term project. **Live:** https://tarikh-lab-three.vercel.app
 - **Dashboard**: 5 calculated statistics, an era donut chart and 3 breakdowns; clicking a slice or a bar opens the matching filtered list.
 - **PWA**: installable, hand-written service worker, precached app shell, versioned caches, update prompt, offline page, online/offline indicator, Firestore offline cache.
 - **Three languages**: Kazakh (default), Russian, English. Switcher in the header, the choice is remembered. Dates are converted too ("б.з.д. 530" → "530 до н. э." / "530 BC"), names are romanized in English (Abai Kunanbaiuly), and search accepts Latin or Russian spelling ("Shokan", "Шокан" find "Шоқан").
-- **Design**: dark "steppe night" hero with the river of time (all 140 lives on one axis), real portraits from Wikipedia, era colour system, Kazakh ornament.
+- **3D time spiral** on the home page (three.js, loaded lazily): all 140 lives spiral upward inside a Kazakh yurt frame under a shañyraq; play time from 550 BC to today, see who was alive in any year, tap a life to open the person. Falls back to the 2D river when WebGL is missing.
+- **Design**: SapaLine-style floating header, big titles, pill filters, section-style project cards, soft motion; JUZ40 typeface; real portraits from Wikipedia; era colour system.
 - Responsive from 320 px, keyboard accessible.
 
 ## Setup
