@@ -16,7 +16,7 @@ export default function AppLayout() {
       <a className="skip" href="#main">Мазмұнға өту</a>
       <header className="topbar">
         <div className="topbar-in">
-          <Link to="/" className="brand"><span className="logo" aria-hidden="true">⧗</span><span>Тарих <b>зертханасы</b></span></Link>
+          <Link to="/" className="brand"><span className="logo" aria-hidden="true">⧗</span><span className="wordmark">Тарих <b>зертханасы</b></span></Link>
           <span className={`net ${online ? "on" : "off"}`} role="status">{online ? "Online" : "Offline"}</span>
           <button type="button" className="burger" aria-expanded={open} aria-controls="nav" aria-label="Мәзір" onClick={() => setOpen((o) => !o)}><span /><span /><span /></button>
           <nav id="nav" className={`nav ${open ? "open" : ""}`} aria-label="Негізгі">
@@ -30,7 +30,7 @@ export default function AppLayout() {
       {!online && <div className="banner off" role="alert">Интернет жоқ. Бұрын ашылған беттер мен жобаларыңыз қолжетімді, өзгерістер байланыс келгенде жіберіледі.</div>}
       {pwa.updateReady && <div className="banner" role="alert">Жаңа нұсқа дайын. <button type="button" className="btn small primary" onClick={pwa.update}>Жаңарту</button></div>}
       <main id="main" className="main"><Suspense fallback={<Spinner />}><Outlet /></Suspense></main>
-      <footer className="footer">Тарих зертханасы · React end-term · Суреттер мен қысқа мәтіндер: Уикипедия (CC BY-SA)</footer>
+      <footer className="footer ornament"><div className="footer-in"><strong className="wordmark">Тарих <b>зертханасы</b></strong><span>Қазақ тарихын зерттеуге арналған зертхана · React end-term</span><span className="muted-light">Суреттер мен қысқа мәтіндер: Уикипедия, Wikimedia Commons (CC BY-SA)</span></div></footer>
     </div>
   );
 }

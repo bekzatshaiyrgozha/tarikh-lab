@@ -37,7 +37,7 @@ const thumbs = new Map(); let waiting = [], timer = 0;
 async function flush() {
   const names = [...new Set(waiting.map((w) => w.name))], jobs = waiting; waiting = []; timer = 0;
   try {
-    const d = await call(WIKIPEDIA, { action: "query", formatversion: "2", redirects: "1", prop: "pageimages", piprop: "thumbnail", pithumbsize: "160", titles: names.join("|") });
+    const d = await call(WIKIPEDIA, { action: "query", formatversion: "2", redirects: "1", prop: "pageimages", piprop: "thumbnail", pithumbsize: "360", titles: names.join("|") });
     const alias = Object.fromEntries([...(d.query.normalized || []), ...(d.query.redirects || [])].map((x) => [x.to, x.from]));
     const found = {}; for (const pg of d.query.pages || []) { let t = pg.title; const src = pg.thumbnail?.source ?? null; found[t] = src; while (alias[t]) { t = alias[t]; found[t] = src; } }
     jobs.forEach((j) => j.ok(found[j.name] ?? null));

@@ -16,7 +16,7 @@ const SORT_LABEL = { name: "Аты", birthYear: "Туған жылы", deathYear
 export default function FiguresPage() {
   const [sp, setSp] = useSearchParams();
   const params = useMemo(() => Object.fromEntries(KEYS.map((k) => [k, sp.get(k) ?? DEFAULTS[k]])), [sp]); // the URL is the single source of truth
-  const [text, setText] = useState(params.q), q = useDebounce(text, 400);
+  const [text, setText] = useState(params.q), q = useDebounce(text, 400), [open, setOpen] = useState(false); // open: filters on small screens
   const { data, loading, error, reload, saved } = useFigures(params), meta = useMeta(), fav = useFavorites();
 
   const update = useCallback((patch, { keepPage = false } = {}) => setSp((cur) => {
@@ -30,8 +30,9 @@ export default function FiguresPage() {
   return (
     <>
       <PageHead title="Тарихи тұлғалар" sub={`${meta.data?.total ?? 140} тұлға: ежелгі дәуірден XX ғасырға дейін. Сүзгілер мен іздеу серверде орындалады.`} />
-      <section className="panel filters" aria-label="Іздеу мен сүзгілер">
-        <div className="search"><label className="sr" htmlFor="q">Іздеу</label><input id="q" type="search" placeholder="Аты немесе сипаттамасы бойынша іздеу…" value={text} onChange={(e) => setText(e.target.value)} /></div>
+      <section className={`panel filters ${open ? "open" : ""}`} aria-label="Іздеу мен сүзгілер">
+        <div className="search"><label className="sr" htmlFor="q">Іздеу</label><input id="q" type="search" placeholder="Аты немесе сипаттамасы бойынша іздеу…" value={text} onChange={(e) => setText(e.target.value)} /><button type="button" className="btn filters-toggle" aria-expanded={open} aria-controls="filter-body" onClick={() => setOpen((o) => !o)}>Сүзгілер{active ? ` (${active})` : ""}</button></div>
+        <div id="filter-body" className="filter-body">
         <div className="filter-grid">
           <label>Дәуір<select {...sel("era")}><option value="">Барлығы</option>{meta.data?.eras.map((e) => <option key={e}>{e}</option>)}</select></label>
           <label>Санат<select {...sel("category")}><option value="">Барлығы</option>{meta.data?.categories.map((c) => <option key={c}>{c}</option>)}</select></label>
@@ -45,6 +46,7 @@ export default function FiguresPage() {
           <button type="button" className="btn" onClick={() => update({ order: params.order === "asc" ? "desc" : "asc" }, { keepPage: true })} aria-label="Ретін ауыстыру">{params.order === "asc" ? "↑ Өсу" : "↓ Кему"}</button>
           <label>Бетте<select value={params.limit} onChange={(e) => update({ limit: e.target.value })}>{PAGE_SIZES.map((n) => <option key={n}>{n}</option>)}</select></label>
           {active > 0 && <button type="button" className="btn ghost" onClick={() => { setText(""); setSp({}); }}>Сүзгіні тазалау ({active})</button>}
+        </div>
         </div>
       </section>
       <Saved at={saved} />

@@ -78,6 +78,11 @@ export function getContemporaries(id, limit = 8) {
   });
 }
 
+/** GET /timeline — every figure's lifetime in one light list (for the river of time on the home page) */
+export function getTimeline() {
+  return request(() => DB.map((f) => { const s = lifespan(f); return s && { id: f.id, name: f.name, era: f.era, category: f.category, from: s.from, to: s.to, approx: s.approx }; }).filter(Boolean));
+}
+
 /** GET /meta — lists for the filters and numbers for the dashboard */
 export function getMeta() {
   return request(() => ({ eras: ERAS, categories: CATEGORIES, total: DB.length, byEra: ERAS.map((e) => ({ key: e, count: DB.filter((f) => f.era === e).length })), byCategory: CATEGORIES.map((c) => ({ key: c, count: DB.filter((f) => f.category === c).length })), exact: DB.filter((f) => f.datesExact).length }));

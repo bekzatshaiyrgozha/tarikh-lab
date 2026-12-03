@@ -8,7 +8,7 @@ export function ErrorState({ error, onRetry, title = "Жүктеу сәтсіз 
 }
 export const Saved = ({ at }) => (at ? <p className="saved" role="status">💾 Интернет жоқ: {dateTime(at)} кезінде сақталған деректер көрсетіліп тұр.</p> : null);
 export const Empty = ({ title, children, action }) => <div className="state"><strong>{title}</strong>{children && <p>{children}</p>}{action}</div>;
-export const PageHead = ({ title, sub, children }) => <header className="page-head"><div><h1>{title}</h1>{sub && <p>{sub}</p>}</div>{children && <div className="page-actions">{children}</div>}</header>;
+export const PageHead = ({ title, sub, children }) => <header className="page-head ornament"><div><h1>{title}</h1>{sub && <p>{sub}</p>}</div>{children && <div className="page-actions">{children}</div>}</header>;
 export function Field({ label, error, hint, children }) {
   const id = useId(); const child = typeof children === "function" ? children({ id, "aria-invalid": Boolean(error), "aria-describedby": error || hint ? `${id}-m` : undefined }) : children;
   return <div className={`field ${error ? "has-error" : ""}`}><label htmlFor={id}>{label}</label>{child}{(error || hint) && <small id={`${id}-m`} className={error ? "msg-error" : "msg"}>{error || hint}</small>}</div>;
