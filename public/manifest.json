@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Тарих зертханасы — Tarikh Lab",
+  "short_name": "Тарих зертханасы",
+  "description": "Кім кіммен кездесе алды? Қазақ тарихының 140 тұлғасы бойынша зерттеу жобалары.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#276e5a",
+  "background_color": "#f5f6f8",
+  "lang": "kk",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Тұлғалар", "url": "/figures", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Жобаларым", "url": "/projects", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
